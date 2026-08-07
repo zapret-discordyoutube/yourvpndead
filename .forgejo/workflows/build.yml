@@ -45,7 +45,7 @@ jobs:
           mkdir -p release
           cp app/build/outputs/apk/release/app-release.apk "release/YourVPNDead-v${count}.apk"
           (cd release && sha256sum *.apk > SHA256SUMS)
-          printf 'count=%s\nsha=%s\ndate=%s\n' "$count" "$short_sha" "$date" >> "$GITHUB_OUTPUT"
+          printf 'count=%s\nsha=%s\ndate=%s\n' "$count" "$short_sha" "$date" >> "$FORGEJO_OUTPUT"
 
       - name: Upload build proof
         uses: https://data.forgejo.org/forgejo/upload-artifact@v4
@@ -56,7 +56,7 @@ jobs:
           retention-days: 90
 
       - name: Publish Forgejo release
-        if: forge.event_name == 'push' && forge.ref == 'refs/heads/main'
+        if: forgejo.event_name == 'push' && forgejo.ref == 'refs/heads/main'
         uses: https://data.forgejo.org/actions/forgejo-release@v2.13.4
         with:
           direction: upload
