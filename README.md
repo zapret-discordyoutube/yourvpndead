@@ -168,7 +168,7 @@ APK автоматически публикуется в [Releases](../../releas
 ## Сборка
 
 ```bash
-git clone https://github.com/loop-uh/yourvpndead.git
+git clone https://git.zapret.moe/zapretdiscordyoutube/yourvpndead.git
 cd yourvpndead
 ./gradlew assembleDebug
 # APK: app/build/outputs/apk/debug/app-debug.apk

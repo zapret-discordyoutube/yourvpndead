@@ -101,14 +101,14 @@ fun MainScreen(viewModel: ScanViewModel) {
                         scope.launch {
                             val updater = AppUpdater()
                             val apk = updater.downloadApk(
-                                context, info.downloadUrl, info.fileName
+                                context, info.downloadUrl, info.fileName, info.sha256
                             ) { progress -> downloadProgress = progress }
 
                             if (apk != null) {
                                 updater.installApk(context, apk)
                                 showUpdateDialog = false
                             } else {
-                                downloadError = "Ошибка скачивания"
+                                downloadError = "Не удалось скачать или проверить обновление"
                                 downloadProgress = -1f
                             }
                         }

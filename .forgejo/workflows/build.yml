@@ -44,7 +44,7 @@ jobs:
           date="$(date -u +'%Y.%m.%d')"
           mkdir -p release
           cp app/build/outputs/apk/release/app-release.apk "release/YourVPNDead-v${count}.apk"
-          sha256sum release/*.apk > release/SHA256SUMS
+          (cd release && sha256sum *.apk > SHA256SUMS)
           printf 'count=%s\nsha=%s\ndate=%s\n' "$count" "$short_sha" "$date" >> "$GITHUB_OUTPUT"
 
       - name: Upload build proof

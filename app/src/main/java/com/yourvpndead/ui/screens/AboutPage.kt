@@ -148,14 +148,14 @@ fun AboutPage() {
                     OutlinedButton(
                         onClick = {
                             val intent = Intent(Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/loop-uh/yourvpndead"))
+                                Uri.parse("https://git.zapret.moe/zapretdiscordyoutube/yourvpndead"))
                             context.startActivity(intent)
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Default.Code, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("GitHub")
+                        Text("Forgejo")
                     }
                 }
             }
