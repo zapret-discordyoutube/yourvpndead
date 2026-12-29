@@ -68,7 +68,7 @@ fun AboutPage() {
                     Spacer(Modifier.height(12.dp))
                     Button(
                         onClick = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/zapretvpns_bot"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/zapretvpns_bot?start=yvd_about"))
                             context.startActivity(intent)
                         },
                         modifier = Modifier.fillMaxWidth(),
